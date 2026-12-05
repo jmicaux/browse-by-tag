@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'">
+  <title>browse-by-tag: clickable tags for Netflix (unofficial)</title>
+  <meta name="description" content="A userscript that turns the tags on Netflix cards into one-click searches. Free, no tracking. Try the live demo.">
+  <meta name="theme-color" content="#f4f5f7">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://jmicaux.github.io/browse-by-tag/">
+  <meta property="og:url" content="https://jmicaux.github.io/browse-by-tag/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="browse-by-tag: clickable tags on Netflix cards">
+  <meta property="og:description" content="Turn the tags on Netflix cards into one-click searches. Try the live demo.">
+  <meta property="og:image" content="https://jmicaux.github.io/browse-by-tag/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Demo cards with clickable tags">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebApplication","name":"browse-by-tag","applicationCategory":"BrowserApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+  </script>
+  <link rel="stylesheet" href="demo.css">
+</head>
+<body>
+  <header class="hero">
+    <p class="eyebrow">Userscript for netflix.com</p>
+    <h1>browse-by-tag</h1>
+    <p class="lead">“Time loop”, “Cyberpunk”, “Cerebral”: Netflix shows these tags on its hover cards, but you cannot click them. Now you can.</p>
+    <p class="actions">
+      <a class="button primary" href="#install">Install</a>
+      <a class="button" href="https://github.com/jmicaux/browse-by-tag">Source code</a>
+    </p>
+  </header>
+
+  <main>
+    <section aria-labelledby="demo-title">
+      <h2 id="demo-title">Try it</h2>
+      <p>Hover a card (or tab to it), then click a tag: the real Netflix search opens in a new tab (sign-in required). Switch the script off to compare.</p>
+      <p class="note">Demo with made-up titles. Not affiliated with Netflix.</p>
+      <div class="browser">
+        <div class="bar">
+          <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="address">netflix.com<code id="url">/browse</code></span>
+          <label class="switch"><input type="checkbox" id="enabled" checked> Script on</label>
+        </div>
+        <div class="screen">
+          <div class="screen-head">
+            <h3 id="status" tabindex="-1">All titles</h3>
+            <button type="button" id="reset" hidden>Show all</button>
+          </div>
+          <p id="message" role="status"></p>
+          <ul id="cards"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="features-title">
+      <h2 id="features-title">What it does</h2>
+      <ul class="features">
+        <li><h3>One click</h3><p>A tag opens the Netflix search for it. The rest of the card still opens the title.</p></li>
+        <li><h3>New tab</h3><p>Ctrl or Cmd click, or middle click, keeps your place.</p></li>
+        <li><h3>Keyboard</h3><p>A focused tag opens with Enter and shows a visible focus ring.</p></li>
+        <li><h3>Private</h3><p>No permissions, no storage, no tracking, no dependencies.</p></li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="install" >
+      <h2 id="install">Install</h2>
+      <ol class="steps">
+        <li>Install a userscript manager, such as <a href="https://www.tampermonkey.net/">Tampermonkey</a> (tested) or <a href="https://violentmonkey.github.io/">Violentmonkey</a> (not tested).</li>
+        <li><a href="https://raw.githubusercontent.com/jmicaux/browse-by-tag/main/browse-by-tag.user.js">Install the script</a>.</li>
+        <li>Chrome and Edge: allow user scripts in the Tampermonkey details page.</li>
+        <li>Reload netflix.com, hover a card and enjoy Netflix.</li>
+      </ol>
+      <p>Tried on Firefox Developer Edition, Chrome and Edge. It works on the website only, not in the Netflix apps.</p>
+    </section>
+
+    <section aria-labelledby="limits-title">
+      <h2 id="limits-title">Good to know</h2>
+      <details><summary>Is the result the full list for a tag?</summary><p>No. It is a Netflix search, which may include related titles or miss some.</p></details>
+      <details><summary>Can it stop working?</summary><p>Yes. Netflix can change its pages at any time. The script then does nothing.</p></details>
+      <details><summary>Does it work on phones or TVs?</summary><p>No. Hover cards need a pointer, and userscripts only run in a browser.</p></details>
+    </section>
+  </main>
+
+  <footer>
+    <p><a href="https://github.com/jmicaux/browse-by-tag">GitHub</a> · <a href="https://buymeacoffee.com/jmicaux">Buy me a coffee</a> · <a href="https://github.com/jmicaux/browse-by-tag/blob/main/LICENSE.md">PolyForm Noncommercial</a></p>
+    <p>Netflix is a trademark of Netflix, Inc. Built with the help of <a href="https://claude.ai/code">Claude</a>.</p>
+  </footer>
+  <script src="demo.js"></script>
+  <script src="browse-by-tag.user.js"></script>
+</body>
+</html>
